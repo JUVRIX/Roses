@@ -1,0 +1,18 @@
+{
+  "name": "Aradhya Sahu — 3D Living Rose",
+  "short_name": "Aradhya Rose",
+  "description": "18,000+ whispers woven into a living 3D botanical rose across 24 scripts.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050205",
+  "theme_color": "#050205",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23090207'/%3E%3Ccircle cx='256' cy='210' r='115' fill='%23ff2d6f' opacity='0.9'/%3E%3Ccircle cx='256' cy='210' r='75' fill='%23ff85ab'/%3E%3Ccircle cx='256' cy='210' r='36' fill='%23990b38'/%3E%3Cpath d='M256 320 L256 445' stroke='%234ade80' stroke-width='20' stroke-linecap='round'/%3E%3Cpath d='M256 385 Q190 350 170 395 Q215 415 256 385Z' fill='%2322c55e'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
