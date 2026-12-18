@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Aradhya Sahu ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg1: #090106;
+      --bg2: #1f0312;
+      --primary: #ff2a6d;
+      --secondary: #ff85a2;
+      --glow: rgba(255, 42, 109, 0.55);
+      --gold: #ffe08a;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center 45%, var(--bg2) 0%, var(--bg1) 75%, #000 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+
+    /* Top Title Overlay */
+    .top-ui {
+      position: fixed;
+      top: 22px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+      padding: 0 16px;
+    }
+    .subtitle {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+    .main-name {
+      font-size: clamp(22px, 5vw, 34px);
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 16px var(--glow), 0 0 32px var(--glow);
+    }
+
+    /* Bottom Shayari & Controls */
+    .bottom-ui {
+      position: fixed;
+      bottom: 24px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .shayari-box {
+      max-width: 520px;
+      text-align: center;
+      font-size: clamp(13px, 3.2vw, 16px);
+      line-height: 1.6;
+      color: rgba(255, 240, 245, 0.92);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+      min-height: 46px;
+      font-style: italic;
+    }
+
+    .hint-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .pill-btn:hover, .pill-btn:active {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 16px var(--glow);
+    }
+
+    /* Floating Edit Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: #14050e;
+      border: 1px solid rgba(255, 133, 162, 0.3);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+    }
+    .modal h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      color: var(--secondary);
+      text-align: center;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 68px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-primary {
+      flex: 1;
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .share-output {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--gold);
+      word-break: break-all;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-ui">
+    <div class="subtitle" id="uiSubtitle">Endless ways to write your name</div>
+    <div class="main-name" id="uiName">ARADHYA SAHU</div>
+  </div>
+
+  <canvas id="scene"></canvas>
+
+  <div class="bottom-ui">
+    <div class="shayari-box" id="uiShayari"></div>
+    <div class="hint-bar">
+      <button class="pill-btn" id="replayBtn">Replay Bloom</button>
+      <button class="pill-btn" id="themeBtn">Switch Theme</button>
+      <button class="pill-btn" id="editOpenBtn">Edit Link</button>
+    </div>
+  </div>
+
+  <!-- Built-in ?edit=true Customizer Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h2>Customize Your 3D Rose</h2>
+      <div class="field">
+        <label>Name (Rose isi naam se banega)</label>
+        <input type="text" id="inName" maxlength="24" placeholder="ARADHYA SAHU" />
+      </div>
+      <div class="field">
+        <label>Top Subtitle</label>
+        <input type="text" id="inSub" maxlength="40" placeholder="Endless ways to write your name" />
+      </div>
+      <div class="field">
+        <label>Shayari / Message</label>
+        <textarea id="inShayari" placeholder="Har pankhudi mein bas tumhara hi naam likha hai..."></textarea>
+      </div>
+      <div class="field">
+        <label>Color Theme</label>
+        <select id="inTheme">
+          <option value="crimson">Crimson Rose (Red)</option>
+          <option value="blush">Blush Pink (Cute)</option>
+          <option value="gold">Midnight Gold (Royal)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closeModalBtn">Close</button>
+        <button class="btn-primary" id="saveGenBtn">Save & Copy Link</button>
+      </div>
+      <div class="share-output" id="shareOutput"></div>
+    </div>
+  </div>
+
+  <script>
+    const THEMES = {
+      crimson: {
+        bg1: "#090106", bg2: "#240314",
+        primary: "#ff2a6d", secondary: "#ff8fa3",
+        glow: "rgba(255,42,109,0.58)", gold: "#ffe08a",
+        hueBase: 342, hueRange: 24, stemHue: 142
+      },
+      blush: {
+        bg1: "#0d020b", bg2: "#2a0826",
+        primary: "#ff66c4", secondary: "#ffc2e7",
+        glow: "rgba(255,102,196,0.55)", gold: "#fff0b3",
+        hueBase: 318, hueRange: 26, stemHue: 158
+      },
+      gold: {
+        bg1: "#070602", bg2: "#211906",
+        primary: "#f7b733", secondary: "#ffe29a",
+        glow: "rgba(247,183,51,0.5)", gold: "#fff3c4",
+        hueBase: 40, hueRange: 18, stemHue: 128
+      }
+    };
+
+    const THEME_KEYS = Object.keys(THEMES);
+
+    // Default Configuration
+    let config = {
+      name: "ARADHYA SAHU",
+      subtitle: "Endless ways to write your name",
+      shayari: "Har pankhudi mein bas tumhara hi naam likha hai... Jaise yeh gulaab khilta hai, waise hi meri har muskaan ki wajah sirf tum ho.",
+      theme: "crimson"
+    };
+
+    // Read URL parameters if shared
+    function loadFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("name")) config.name = params.get("name").slice(0, 24);
+      if (params.get("sub")) config.subtitle = params.get("sub").slice(0, 45);
+      if (params.get("msg")) config.shayari = params.get("msg").slice(0, 220);
+      if (params.get("theme") && THEMES[params.get("theme")]) config.theme = params.get("theme");
+
+      document.title = "For " + config.name + " ✨";
+      document.getElementById("uiName").textContent = config.name.toUpperCase();
+      document.getElementById("uiSubtitle").textContent = config.subtitle;
+      applyTheme(config.theme);
+
+      if (params.get("edit") === "true") {
+        openEditor();
+      }
+    }
+
+    function applyTheme(key) {
+      config.theme = key;
+      const t = THEMES[key];
+      const root = document.documentElement.style;
+      root.setProperty("--bg1", t.bg1);
+      root.setProperty("--bg2", t.bg2);
+      root.setProperty("--primary", t.primary);
+      root.setProperty("--secondary", t.secondary);
+      root.setProperty("--glow", t.glow);
+      root.setProperty("--gold", t.gold);
+    }
+
+    // Typewriter Effect for Shayari
+    let typeTimer = null;
+    function startTypewriter() {
+      clearInterval(typeTimer);
+      const box = document.getElementById("uiShayari");
+      box.textContent = "";
+      let i = 0;
+      const text = config.shayari;
+      typeTimer = setInterval(() => {
+        if (i < text.length) {
+          box.textContent += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(typeTimer);
+        }
+      }, 38);
+    }
+
+    // 3D Rose Canvas Engine
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, DPR = 1;
+
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * DPR;
+      canvas.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    let rosePoints = [];
+    let sparkles = [];
+    let bloomProgress = 0;
+    let rotY = 0;
+    let rotX = -0.38;
+    let isDragging = false;
+    let lastX = 0, lastY = 0;
+
+    function buildRose() {
+      rosePoints = [];
+      sparkles = [];
+      bloomProgress = 0;
+
+      const label = (config.name || "ARADHYA SAHU").toUpperCase().trim();
+      const letters = label.replace(/\s+/g, " ");
+
+      // 1. Rose Petals (Parametric 3D Rose Spiral)
+      const totalPetals = 480;
+      const goldenAngle = 2.399963229728653;
+
+      for (let i = 0; i < totalPetals; i++) {
+        const t = i / totalPetals; // 0 (center) -> 1 (outer)
+        const angle = i * goldenAngle;
+
+        // Radius grows outward smoothly
+        const rBase = Math.pow(t, 0.72) * 145;
+        // Classic rose petal wave modulation
+        const wave = 1 + 0.24 * Math.sin(angle * 5) * Math.sin(t * Math.PI);
+        const r = rBase * wave;
+
+        // Vertical cup curl shape
+        const curl = Math.pow(t, 1.35) * 95 - Math.sin(t * Math.PI) * 38;
+        const x = Math.cos(angle) * r;
+        const z = Math.sin(angle) * r;
+        const y = curl - 42;
+
+        // Assign either a character of the name or a glowing dot/word snippet
+        const isFullWord = (i % 26 === 0 && t > 0.28);
+        const char = isFullWord ? label : letters[i % letters.length];
+
+        rosePoints.push({
+          type: "petal",
+          x, y, z,
+          t,
+          text: char,
+          isFullWord,
+          size: isFullWord ? 10.5 : (8 + t * 5.5),
+          delay: t * 0.72
+        });
+      }
+
+      // 2. Curved Stem
+      for (let s = 0; s < 75; s++) {
+        const u = s / 74;
+        const y = 45 + u * 210;
+        const x = Math.sin(u * 2.4) * 14;
+        const z = Math.cos(u * 1.8) * 6;
+        rosePoints.push({
+          type: "stem",
+          x, y, z,
+          t: u,
+          text: letters[s % letters.length],
+          size: 9 - u * 1.5,
+          delay: 0.25 + u * 0.45
+        });
+      }
+
+      // 3. Two Graceful Leaves
+      for (const side of [-1, 1]) {
+        const leafOffsetY = side === -1 ? 115 : 152;
+        for (let l = 0; l < 36; l++) {
+          const u = l / 35;
+          const lx = side * (12 + u * 78);
+          const ly = leafOffsetY - Math.sin(u * Math.PI) * 26 + u * 12;
+          const lz = Math.sin(u * Math.PI) * (side * 16);
+          rosePoints.push({
+            type: "leaf",
+            x: lx, y: ly, z: lz,
+            t: u,
+            text: letters[l % letters.length],
+            size: 8.5,
+            delay: 0.52 + u * 0.3
+          });
+        }
+      }
+
+      // 4. Floating Background Sparkles
+      for (let k = 0; k < 70; k++) {
+        sparkles.push({
+          x: (Math.random() - 0.5) * 480,
+          y: (Math.random() - 0.5) * 480,
+          z: (Math.random() - 0.5) * 420,
+          size: 1 + Math.random() * 2.2,
+          speed: 0.18 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    // Touch & Mouse Drag Rotation
+    function onStart(x, y) {
+      isDragging = true;
+      lastX = x;
+      lastY = y;
+    }
+    function onMove(x, y) {
+      if (!isDragging) return;
+      const dx = x - lastX;
+      const dy = y - lastY;
+      rotY += dx * 0.008;
+      rotX = Math.max(-1.15, Math.min(0.45, rotX + dy * 0.006));
+      lastX = x;
+      lastY = y;
+    }
+    function onEnd() { isDragging = false; }
+
+    canvas.addEventListener("mousedown", e => onStart(e.clientX, e.clientY));
+    window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+    window.addEventListener("mouseup", onEnd);
+
+    canvas.addEventListener("touchstart", e => {
+      if (e.touches.length) onStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    canvas.addEventListener("touchmove", e => {
+      if (e.touches.length) onMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener("touchend", onEnd);
+
+    // Render Loop
+    let time = 0;
+    function render() {
+      time += 0.016;
+      if (bloomProgress < 1.15) bloomProgress += 0.0085;
+      if (!isDragging) rotY += 0.0045;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const tTheme = THEMES[config.theme];
+      const cx = W / 2;
+      const cy = H * 0.46;
+      const scaleFit = Math.min(W, H) / 480;
+      const fov = 560;
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      // Ambient Glow Behind Rose
+      const glowRadius = 190 * scaleFit;
+      const grd = ctx.createRadialGradient(cx, cy - 30 * scaleFit, 10, cx, cy - 30 * scaleFit, glowRadius);
+      grd.addColorStop(0, tTheme.glow);
+      grd.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 30 * scaleFit, glowRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Floating Sparkles
+      for (const sp of sparkles) {
+        sp.y -= sp.speed;
+        if (sp.y < -250) sp.y = 250;
+        const x1 = sp.x * cosY - sp.z * sinY;
+        const z1 = sp.x * sinY + sp.z * cosY;
+        const depth = fov / (fov + z1 + 260);
+        const sx = cx + x1 * depth * scaleFit;
+        const sy = cy + sp.y * depth * scaleFit;
+        const alpha = 0.25 + 0.55 * Math.sin(time * 2 + sp.phase);
+        ctx.fillStyle = `rgba(255, 230, 240, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sp.size * depth * scaleFit, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Project & Sort 3D Rose Points
+      const projected = [];
+      for (const p of rosePoints) {
+        const localBloom = Math.max(0, Math.min(1, (bloomProgress - p.delay) / 0.35));
+        if (localBloom <= 0) continue;
+
+        const ease = 1 - Math.pow(1 - localBloom, 3);
+        const px = p.x * ease;
+        const py = p.y * (0.4 + 0.6 * ease);
+        const pz = p.z * ease;
+
+        // Rotate Y then X
+        const x1 = px * cosY - pz * sinY;
+        const z1 = px * sinY + pz * cosY;
+        const y2 = py * cosX - z1 * sinX;
+        const z2 = py * sinX + z1 * cosX;
+
+        const perspective = fov / (fov + z2 + 280);
+        const screenX = cx + x1 * perspective * scaleFit;
+        const screenY = cy + y2 * perspective * scaleFit;
+
+        projected.push({
+          ...p, screenX, screenY, z2, perspective, ease
+        });
+      }
+
+      projected.sort((a, b) => b.z2 - a.z2);
+
+      // Draw Sorted Text Particles
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (const p of projected) {
+        const alpha = Math.min(1, p.ease * (0.42 + p.perspective * 0.58));
+        const fontSize = Math.max(7, p.size * p.perspective * scaleFit);
+        ctx.font = `${p.isFullWord ? "700" : "600"} ${fontSize.toFixed(1)}px sans-serif`;
+
+        if (p.type === "petal") {
+          const hue = tTheme.hueBase + p.t * tTheme.hueRange;
+          const light = 54 + (1 - p.t) * 28;
+          ctx.fillStyle = `hsla(${hue}, 95%, ${light}%, ${alpha})`;
+          if (p.isFullWord) {
+            ctx.shadowColor = tTheme.primary;
+            ctx.shadowBlur = 10;
+          } else {
+            ctx.shadowBlur = 0;
+          }
+        } else {
+          ctx.fillStyle = `hsla(${tTheme.stemHue}, 65%, 52%, ${alpha * 0.9})`;
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.fillText(p.text, p.screenX, p.screenY);
+      }
+
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(render);
+    }
+
+    // UI Controls
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      buildRose();
+      startTypewriter();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const idx = (THEME_KEYS.indexOf(config.theme) + 1) % THEME_KEYS.length;
+      applyTheme(THEME_KEYS[idx]);
+    });
+
+    // Editor Modal Logic
+    const modal = document.getElementById("editModal");
+    function openEditor() {
+      document.getElementById("inName").value = config.name;
+      document.getElementById("inSub").value = config.subtitle;
+      document.getElementById("inShayari").value = config.shayari;
+      document.getElementById("inTheme").value = config.theme;
+      document.getElementById("shareOutput").style.display = "none";
+      modal.classList.add("open");
+    }
+
+    document.getElementById("editOpenBtn").addEventListener("click", openEditor);
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("saveGenBtn").addEventListener("click", () => {
+      const newName = document.getElementById("inName").value.trim() || "ARADHYA SAHU";
+      const newSub = document.getElementById("inSub").value.trim() || "Endless ways to write your name";
+      const newMsg = document.getElementById("inShayari").value.trim();
+      const newTheme = document.getElementById("inTheme").value;
+
+      config.name = newName;
+      config.subtitle = newSub;
+      if (newMsg) config.shayari = newMsg;
+      applyTheme(newTheme);
+
+      document.getElementById("uiName").textContent = config.name.toUpperCase();
+      document.getElementById("uiSubtitle").textContent = config.subtitle;
+      document.title = "For " + config.name + " ✨";
+
+      buildRose();
+      startTypewriter();
+
+      const base = window.location.origin + window.location.pathname;
+      const q = new URLSearchParams({
+        name: config.name,
+        sub: config.subtitle,
+        msg: config.shayari,
+        theme: config.theme
+      });
+      const shareURL = `${base}?${q.toString()}`;
+
+      const out = document.getElementById("shareOutput");
+      out.style.display = "block";
+      out.textContent = "Copied Link: " + shareURL;
+      if (navigator.clipboard) navigator.clipboard.writeText(shareURL).catch(() => {});
+    });
+
+    // Init
+    loadFromURL();
+    buildRose();
+    startTypewriter();
+    render();
+  </script>
+</body>
+</html>
